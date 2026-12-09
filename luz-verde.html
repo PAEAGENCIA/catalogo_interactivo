@@ -259,7 +259,7 @@ function results(){
   o.append(el("h3",null,"¿Quiere el guion completo y tres ideas más?"), el("p",null,"Se las mandamos a su WhatsApp, hechas a la medida de su negocio, sin costo."));
   const msg = `Hola, soy ${A.nombre}. Vengo de Luz Verde y quiero mis ideas. Hice el test de P.A.E.\nNegocio: ${A.negocio}\nGiro: ${giroTxt()}\nCliente ideal: ${A.cliente}\nLo que más me preguntan: ${asQuestion(A.pregunta)}\nLo que me hace diferente: ${A.diferencia}${A.redes ? "\nRedes o web: " + A.redes : ""}`;
   const a = el("div","actions"); const w = el("a","btn blue","Recibirlas por WhatsApp"); w.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); w.target = "_blank"; w.rel = "noopener";
-  a.append(w); o.append(a, el("p","small","Le responde Cata, la asistente de P.A.E. WhatsApp: 222 580 4451"));
+  a.append(w); o.append(a, el("p","small","Le responde Raúl Digital, el asistente de P.A.E. WhatsApp: 222 580 4451"));
   s.append(o);
   const r = el("div","actions"); const again = el("button","ghost","Empezar de nuevo"); again.type="button";
   again.onclick = () => { Object.keys(A).forEach(k => delete A[k]); welcome(); };
