@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Luz Verde de P.A.E.: cinco preguntas y reciba tres ideas de video para su negocio, listas para grabar.">
+<meta property="og:title" content="Luz Verde · P.A.E.">
+<meta property="og:description" content="Tres ideas de video para su negocio, en un minuto.">
+<title>Luz Verde P.A.E.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and premium: a private consultation, one question at a time
+   IDEA a director's call sheet: each answer becomes a scene, the result is three takes ready to shoot
+   PICTURE the question itself, set huge, and at the end three numbered takes laid out like script cards
+   COLOUR pure white ground, ink #0B0B0C, electric blue #2340F5 for progress and action, black band for the closing offer
+   TYPE Zilla Slab 700 (P.A.E's slab lettering) + Instrument Sans
+   LAYOUT one centred column of 640px on laptop, full-height steps; on phone the same column with the action pinned low */
+:root{color-scheme:light;--bg:#fff;--ink:#0B0B0C;--mute:#6a6c73;--line:#e3e3df;--blue:#2340F5;--soft:#eef1ff;--bone:#f4f4f1}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{min-height:100%;display:flex;flex-direction:column;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:22px 0;max-width:640px;width:100%;margin:0 auto}
+.mark{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.01em}
+.tag{font-size:14px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.tag i{width:9px;height:9px;border-radius:50%;background:#c9cacd;transition:background .4s,box-shadow .4s}
+.tag.on i{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
+.bar{max-width:640px;width:100%;margin:18px auto 0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .45s ease}
+main{flex:1;display:flex;align-items:center;max-width:640px;width:100%;margin:0 auto;padding-block:40px 32px}
+.step{width:100%;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.bar i{transition:none}}
+.count{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:14px}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+h1{font-size:clamp(38px,8vw,60px)}
+h2{font-size:clamp(30px,6.4vw,46px)}
+.lead{font-size:18px;color:#3a3b40;margin-top:16px;max-width:30em}
+.help{font-size:15px;color:var(--mute);margin-top:12px}
+.field{margin-top:30px}
+input[type=text]{width:100%;font:500 22px/1.3 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:10px 0;outline:none;border-radius:0}
+input[type=text]::placeholder{color:#b4b5b9}
+input[type=text]:focus{border-bottom-color:var(--blue)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:28px}
+.chip{font:500 16px/1.25 "Instrument Sans",system-ui,sans-serif;text-align:left;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.chip:focus-visible,.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.actions{display:flex;align-items:center;gap:18px;margin-top:34px;flex-wrap:wrap}
+.btn{font:600 17px/1 "Instrument Sans",system-ui,sans-serif;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:18px 28px;min-height:54px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--blue)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{background:#c9cacd;cursor:not-allowed}
+.btn.blue{background:var(--blue)}
+.btn.blue:hover{background:#1a32cc}
+.hint{font-size:14px;color:var(--mute)}
+.ghost{font:500 15px "Instrument Sans",system-ui,sans-serif;background:none;border:0;color:var(--mute);cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.form{display:grid;gap:18px;margin-top:26px}
+.form label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.priv{font-size:13px;color:var(--mute);margin-top:14px}
+.err{color:#c4281c;font-size:14px;margin-top:10px;min-height:20px}
+.loading{text-align:left}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:b 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.2;transform:scale(.8)}40%{opacity:1;transform:none}}
+.res{padding-block:8px}
+.takes{display:grid;gap:14px;margin-top:28px}
+.take{border:1.5px solid var(--ink);border-radius:16px;padding:22px 22px 20px}
+.take .k{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;font-weight:600}
+.take .k b{color:var(--blue)}
+.take .k span{color:var(--mute);font-weight:500}
+.take h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:24px;line-height:1.1;margin-top:8px}
+.quote{font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:21px;line-height:1.3;margin-top:14px;padding-left:14px;border-left:3px solid var(--blue)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin-top:16px;font-size:15.5px}
+.rows dt{font-size:13px;font-weight:600;color:var(--mute);padding-top:2px}
+.why{font-size:14px;color:var(--mute);margin-top:12px}
+.offer{background:var(--ink);color:#fff;border-radius:18px;padding:26px 24px;margin-top:22px}
+.offer h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:28px;line-height:1.08}
+.offer p{color:#c9cad0;margin-top:8px;font-size:16px}
+.offer .actions{margin-top:20px}
+.small{font-size:13px;color:#9b9ca3;margin-top:12px}
+footer{max-width:640px;width:100%;margin:0 auto;padding-block:0 calc(20px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:600px){main{align-items:flex-start;padding-top:44px}.take{padding:18px 16px}.quote{font-size:19px}.rows{grid-template-columns:1fr;gap:2px 0}.rows dd{margin-bottom:8px}.btn{width:100%;justify-content:center}.actions .hint{display:none}}
+</style>
+
+
+</head>
+<body>
+<div class="app">
+  <header><span class="mark">P.A.E</span><span class="tag" id="tag"><i></i>Luz Verde</span></header>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <main id="main" aria-live="polite"></main>
+  <footer><span>Plataforma de Asistencia a Emprendedores · Puebla</span><span>Tu negocio, en cartelera</span></footer>
+</div>
+
+<script>
+{
+const WA = "522225804451";
+const GIROS = {
+  "Restaurante": {lugar:"su restaurante", escena:"el platillo saliendo de la cocina", antes:"en la cocina antes de abrir", accion:"le apartamos su mesa", kw:"MESA"},
+  "Cafetería": {lugar:"su cafetería", escena:"el café preparándose en la barra", antes:"detrás de la barra antes de abrir", accion:"le guardamos su lugar", kw:"CAFE"},
+  "Salud y bienestar": {lugar:"su consultorio", escena:"el consultorio y la forma en que atiende", antes:"en el consultorio antes de la primera cita", accion:"le damos cita esta semana", kw:"CITA"},
+  "Belleza": {lugar:"su estudio", escena:"un antes y después de un cliente", antes:"en el estudio antes de abrir", accion:"le apartamos su cita", kw:"CITA"},
+  "Automotriz": {lugar:"su agencia", escena:"el auto de cerca y una prueba de manejo", antes:"en el piso de ventas antes de abrir", accion:"le agendamos su prueba de manejo", kw:"PRUEBA"},
+  "Inmobiliaria": {lugar:"la propiedad", escena:"un recorrido corto por la propiedad", antes:"en una propiedad antes de la primera visita", accion:"le agendamos una visita", kw:"VISITA"},
+  "Tienda o comercio": {lugar:"su tienda", escena:"el producto en manos de un cliente", antes:"en la tienda antes de abrir", accion:"le apartamos el suyo", kw:"APARTA"},
+  "Servicios profesionales": {lugar:"su oficina", escena:"un caso real resuelto paso a paso", antes:"en la oficina antes de la primera reunión", accion:"le damos una asesoría", kw:"ASESORIA"},
+  "Educación": {lugar:"su escuela", escena:"una clase en acción", antes:"en el salón antes de que lleguen los alumnos", accion:"le agendamos un recorrido", kw:"RECORRIDO"},
+  "Otro": {lugar:"su negocio", escena:"la forma en que trabaja con un cliente real", antes:"en su negocio antes de abrir", accion:"le damos toda la información", kw:"INFO"}
+};
+const Q = [
+  {id:"negocio", t:"¿Cómo se llama su negocio?", help:"Así lo vamos a nombrar en sus ideas.", ph:"Ej. Café La Ceiba"},
+  {id:"giro", t:"¿A qué se dedica?", help:"Elija la opción más cercana.", chips:Object.keys(GIROS)},
+  {id:"cliente", t:"¿Quién es su cliente ideal?", help:"En pocas palabras: quién es y dónde está.", ph:"Ej. mamás de 30 a 45 años en Cholula"},
+  {id:"pregunta", t:"¿Qué es lo que más le preguntan sus clientes?", help:"La duda que escucha todas las semanas.", ph:"Ej. ¿Tienen opciones sin gluten?"},
+  {id:"diferencia", t:"¿Qué lo hace diferente de su competencia?", help:"Lo que sus clientes le dicen que les gusta.", ph:"Ej. horneamos todo el pan aquí mismo cada mañana"}
+];
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxRR2C-BUEfQBK0i6SJbc7dtZ0iij3U5W_bkhJCNl2nKzJBczXA9lLpR3fw5D--AcR0/exec";
+const A = {};
+let i = -1;
+const main = document.getElementById("main");
+const bar = document.getElementById("bar");
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const lowerFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const clean = s => (s || "").trim().replace(/\s+/g, " ").replace(/[.]+$/, "");
+const asQuestion = s => { let q = clean(s).replace(/^¿/, "").replace(/\?$/, ""); return "¿" + q.charAt(0).toUpperCase() + q.slice(1) + "?"; };
+
+function show(node, pct, on){ document.getElementById("tag").classList.toggle("on", !!on); main.replaceChildren(node); bar.style.width = pct + "%"; const f = node.querySelector("input,.chip,.btn"); if (f && window.matchMedia("(min-width:601px)").matches) f.focus({preventScroll:true}); window.scrollTo(0,0); }
+
+function welcome(){
+  i = -1;
+  const s = el("section","step");
+  s.append(el("h1",null,"Tres ideas de video para su negocio, en un minuto."));
+  s.append(el("p","lead","Cinco preguntas, una a la vez. Al final recibe una idea para hacerse notar, una que aporta valor y una que vende, listas para grabar."));
+  const a = el("div","actions"); const b = el("button","btn","Empezar"); b.type="button"; b.onclick = () => next();
+  a.append(b, el("span","hint","Toma menos de un minuto")); s.append(a);
+  show(s, 0);
+}
+
+function question(){
+  const q = Q[i];
+  const s = el("section","step");
+  s.append(el("p","count",`Pregunta ${i+1} de ${Q.length}`), el("h2",null,q.t), el("p","help",q.help));
+  const err = el("p","err");
+  const go = el("button","btn","Continuar"); go.type="button";
+  if (q.chips){
+    const c = el("div","chips");
+    q.chips.forEach(name => { const b = el("button","chip",name); b.type="button"; b.setAttribute("aria-pressed", A.giro===name ? "true":"false");
+      b.onclick = () => { A.giro = name; c.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false")); setTimeout(next, 220); };
+      c.append(b); });
+    s.append(c);
+    go.onclick = () => A.giro ? next() : (err.textContent = "Elija una opción para continuar.");
+  } else {
+    const f = el("div","field"); const inp = el("input"); inp.type="text"; inp.id="q-"+q.id; inp.placeholder=q.ph; inp.maxLength=120; inp.autocomplete="off"; inp.value = A[q.id] || "";
+    inp.setAttribute("aria-label", q.t);
+    const ok = () => { const v = clean(inp.value); if (v.length < 2){ err.textContent = "Escriba una respuesta corta para continuar."; return; } A[q.id] = v; next(); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ok(); } });
+    go.onclick = ok; f.append(inp); s.append(f);
+  }
+  s.append(err);
+  const a = el("div","actions"); a.append(go);
+  if (!q.chips) a.append(el("span","hint","o presione Enter"));
+  const back = el("button","ghost","Atrás"); back.type="button"; back.onclick = () => { i -= 1; i < 0 ? welcome() : question(); };
+  a.append(back); s.append(a);
+  show(s, Math.round(i / (Q.length + 1) * 100));
+}
+
+function next(){ i += 1; if (i < Q.length) question(); else if (i === Q.length) contact(); else loading(); }
+
+function contact(){
+  const s = el("section","step");
+  s.append(el("p","count","Último paso"), el("h2",null,"¿A nombre de quién preparamos sus ideas?"), el("p","help","Se las mostramos aquí mismo y le guardamos una copia."));
+  const f = el("div","form");
+  const mk = (id, lab, ph, type) => { const w = el("div"); const l = el("label",null,lab); l.htmlFor = id; const inp = el("input"); inp.type = "text"; inp.id = id; inp.placeholder = ph; inp.maxLength = 80; inp.autocomplete = type || "off"; if (id === "c-wa") inp.inputMode = "tel"; w.append(l, inp); f.append(w); return inp; };
+  const n = mk("c-nombre","Su nombre","Ej. Laura Méndez","name");
+  const w = mk("c-wa","Su WhatsApp (10 dígitos)","Ej. 222 123 4567","tel");
+  const r = mk("c-redes","Instagram, Facebook o página web (opcional)","Ej. @cafelaceiba");
+  n.value = A.nombre || ""; w.value = A.whatsapp || ""; r.value = A.redes || "";
+  const err = el("p","err");
+  const ok = () => {
+    const nv = clean(n.value), digits = w.value.replace(/\D/g,"").slice(-10);
+    if (nv.length < 2){ err.textContent = "Escriba su nombre para continuar."; n.focus(); return; }
+    if (digits.length !== 10){ err.textContent = "Escriba su WhatsApp a 10 dígitos."; w.focus(); return; }
+    A.nombre = nv; A.whatsapp = digits; A.redes = clean(r.value);
+    send(); next();
+  };
+  [n,w,r].forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ok(); } }));
+  s.append(f, err);
+  const a = el("div","actions"); const go = el("button","btn","Ver mis ideas"); go.type = "button"; go.onclick = ok;
+  const back = el("button","ghost","Atrás"); back.type = "button"; back.onclick = () => { i -= 1; question(); };
+  a.append(go, back); s.append(a, el("p","priv","Usamos sus datos solo para mandarle sus ideas y darle seguimiento. Nada más."));
+  show(s, 92);
+}
+
+function send(){
+  if (!ENDPOINT.startsWith("https://")) return;
+  const body = JSON.stringify({nombre:A.nombre, whatsapp:A.whatsapp, redes:A.redes, negocio:A.negocio, giro:A.giro, cliente:A.cliente, pregunta:A.pregunta, diferencia:A.diferencia, origen:"Luz Verde"});
+  try { fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); } catch(e) {}
+}
+
+function loading(){
+  const s = el("section","step loading");
+  s.append(el("h2",null,"Armando sus ideas…"), el("p","help",`Pensando en ${A.cliente} y en lo que hace diferente a ${A.negocio}.`));
+  const d = el("div","dots"); d.append(el("i"),el("i"),el("i")); s.append(d);
+  show(s, 100);
+  setTimeout(results, 1400);
+}
+
+function ideas(){
+  const g = GIROS[A.giro] || GIROS.Otro, n = A.negocio;
+  return [
+    {k:"Toma 1", tipo:"Viral", titulo:"Lo que nadie ve",
+     gancho:`"Esto es lo que pasa ${g.antes}, y casi nadie lo ha visto."`,
+     escena:`Tomas rápidas y cercanas de la preparación en ${g.lugar}: manos, detalles y su equipo trabajando, con música y casi sin hablar.`,
+     llamado:`"Síganos para ver más de ${n}."`,
+     why:"La curiosidad hace que lo vean completo y lo compartan."},
+    {k:"Toma 2", tipo:"Valor", titulo:"La pregunta de siempre",
+     gancho:`"${asQuestion(A.pregunta)} Se lo respondo en treinta segundos."`,
+     escena:`Usted contesta a cámara, con calma y en palabras sencillas, mientras se ve ${g.escena}.`,
+     llamado:`"Si tiene otra duda, escríbanos ${g.kw} por WhatsApp."`,
+     why:"Responde lo que sus clientes ya buscan y le da confianza antes de comprar."},
+    {k:"Toma 3", tipo:"Venta", titulo:"Hecho para usted",
+     gancho:`"Esto es para ${lowerFirst(A.cliente)}. Le cuento por qué nos eligen."`,
+     escena:`Muestre que ${lowerFirst(A.diferencia)}, con ${g.escena} de fondo.`,
+     llamado:`"Escríbanos ${g.kw} por WhatsApp y ${g.accion}."`,
+     why:`La palabra ${g.kw} le dice qué video le trajo a cada cliente.`}
+  ];
+}
+
+function results(){
+  const list = ideas();
+  const s = el("section","step res");
+  s.append(el("p","count","Tiene luz verde"), el("h2",null,`Tres tomas para ${A.negocio}`));
+  const t = el("div","takes");
+  list.forEach(x => {
+    const c = el("article","take");
+    const k = el("div","k"); k.append(el("b",null,x.tipo), el("span",null,x.k)); c.append(k, el("h3",null,x.titulo), el("p","quote",x.gancho));
+    const dl = el("dl","rows"); [["Escena",x.escena],["Llamado",x.llamado]].forEach(([a,b]) => dl.append(el("dt",null,a), el("dd",null,b)));
+    c.append(dl, el("p","why",x.why)); t.append(c);
+  });
+  s.append(t);
+  const o = el("div","offer");
+  o.append(el("h3",null,"¿Quiere el guion completo y tres ideas más?"), el("p",null,"Se las mandamos a su WhatsApp, hechas a la medida de su negocio, sin costo."));
+  const msg = `Hola, soy ${A.nombre}. Vengo de Luz Verde y quiero mis ideas. Hice el test de P.A.E.\nNegocio: ${A.negocio}\nGiro: ${A.giro}\nCliente ideal: ${A.cliente}\nLo que más me preguntan: ${asQuestion(A.pregunta)}\nLo que me hace diferente: ${A.diferencia}${A.redes ? "\nRedes o web: " + A.redes : ""}`;
+  const a = el("div","actions"); const w = el("a","btn blue","Recibirlas por WhatsApp"); w.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); w.target = "_blank"; w.rel = "noopener";
+  a.append(w); o.append(a, el("p","small","Le responde Cata, la asistente de P.A.E. WhatsApp: 222 580 4451"));
+  s.append(o);
+  const r = el("div","actions"); const again = el("button","ghost","Empezar de nuevo"); again.type="button";
+  again.onclick = () => { Object.keys(A).forEach(k => delete A[k]); welcome(); };
+  r.append(again); s.append(r);
+  show(s, 100, true);
+}
+
+welcome();
+}
+</script>
+
+</body>
+</html>
