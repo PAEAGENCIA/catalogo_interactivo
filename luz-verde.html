@@ -59,6 +59,9 @@ input[type=text]:focus{border-bottom-color:var(--blue)}
 .form{display:grid;gap:18px;margin-top:26px}
 .form label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
 .priv{font-size:13px;color:var(--mute);margin-top:14px}
+[hidden]{display:none!important}
+.other{margin-top:22px}
+.other label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
 .err{color:#c4281c;font-size:14px;margin-top:10px;min-height:20px}
 .loading{text-align:left}
 .dots{display:flex;gap:8px;margin-top:22px}
@@ -124,6 +127,7 @@ const main = document.getElementById("main");
 const bar = document.getElementById("bar");
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const giroTxt = () => (A.giro === "Otro" && A.giroOtro) ? A.giroOtro : A.giro;
 const lowerFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 const clean = s => (s || "").trim().replace(/\s+/g, " ").replace(/[.]+$/, "");
 const asQuestion = s => { let q = clean(s).replace(/^¿/, "").replace(/\?$/, ""); return "¿" + q.charAt(0).toUpperCase() + q.slice(1) + "?"; };
@@ -148,11 +152,18 @@ function question(){
   const go = el("button","btn","Continuar"); go.type="button";
   if (q.chips){
     const c = el("div","chips");
+    const ow = el("div","field other"); ow.hidden = A.giro !== "Otro";
+    const ol = el("label",null,"¿Cuál?"); ol.htmlFor = "q-giro-otro";
+    const oi = el("input"); oi.type = "text"; oi.id = "q-giro-otro"; oi.placeholder = "Ej. gimnasio, taller de costura, despacho contable"; oi.maxLength = 60; oi.autocomplete = "off"; oi.value = A.giroOtro || "";
+    ow.append(ol, oi);
+    const okOther = () => { const v = clean(oi.value); if (v.length < 2){ err.textContent = "Escriba a qué se dedica su negocio."; oi.focus(); return; } A.giroOtro = v; next(); };
+    oi.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); okOther(); } });
     q.chips.forEach(name => { const b = el("button","chip",name); b.type="button"; b.setAttribute("aria-pressed", A.giro===name ? "true":"false");
-      b.onclick = () => { A.giro = name; c.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false")); setTimeout(next, 220); };
+      b.onclick = () => { A.giro = name; err.textContent = ""; c.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false"));
+        if (name === "Otro"){ ow.hidden = false; oi.focus(); } else { ow.hidden = true; setTimeout(next, 220); } };
       c.append(b); });
-    s.append(c);
-    go.onclick = () => A.giro ? next() : (err.textContent = "Elija una opción para continuar.");
+    s.append(c, ow);
+    go.onclick = () => !A.giro ? (err.textContent = "Elija una opción para continuar.") : (A.giro === "Otro" ? okOther() : next());
   } else {
     const f = el("div","field"); const inp = el("input"); inp.type="text"; inp.id="q-"+q.id; inp.placeholder=q.ph; inp.maxLength=120; inp.autocomplete="off"; inp.value = A[q.id] || "";
     inp.setAttribute("aria-label", q.t);
@@ -197,7 +208,7 @@ function contact(){
 
 function send(){
   if (!ENDPOINT.startsWith("https://")) return;
-  const body = JSON.stringify({nombre:A.nombre, whatsapp:A.whatsapp, redes:A.redes, negocio:A.negocio, giro:A.giro, cliente:A.cliente, pregunta:A.pregunta, diferencia:A.diferencia, origen:"Luz Verde"});
+  const body = JSON.stringify({nombre:A.nombre, whatsapp:A.whatsapp, redes:A.redes, negocio:A.negocio, giro:giroTxt(), cliente:A.cliente, pregunta:A.pregunta, diferencia:A.diferencia, origen:"Luz Verde"});
   try { fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); } catch(e) {}
 }
 
@@ -244,7 +255,7 @@ function results(){
   s.append(t);
   const o = el("div","offer");
   o.append(el("h3",null,"¿Quiere el guion completo y tres ideas más?"), el("p",null,"Se las mandamos a su WhatsApp, hechas a la medida de su negocio, sin costo."));
-  const msg = `Hola, soy ${A.nombre}. Vengo de Luz Verde y quiero mis ideas. Hice el test de P.A.E.\nNegocio: ${A.negocio}\nGiro: ${A.giro}\nCliente ideal: ${A.cliente}\nLo que más me preguntan: ${asQuestion(A.pregunta)}\nLo que me hace diferente: ${A.diferencia}${A.redes ? "\nRedes o web: " + A.redes : ""}`;
+  const msg = `Hola, soy ${A.nombre}. Vengo de Luz Verde y quiero mis ideas. Hice el test de P.A.E.\nNegocio: ${A.negocio}\nGiro: ${giroTxt()}\nCliente ideal: ${A.cliente}\nLo que más me preguntan: ${asQuestion(A.pregunta)}\nLo que me hace diferente: ${A.diferencia}${A.redes ? "\nRedes o web: " + A.redes : ""}`;
   const a = el("div","actions"); const w = el("a","btn blue","Recibirlas por WhatsApp"); w.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); w.target = "_blank"; w.rel = "noopener";
   a.append(w); o.append(a, el("p","small","Le responde Cata, la asistente de P.A.E. WhatsApp: 222 580 4451"));
   s.append(o);
