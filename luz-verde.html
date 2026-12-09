@@ -206,9 +206,11 @@ function contact(){
   show(s, 92);
 }
 
+function fmt(n){ const x = ideas()[n]; return `${x.titulo}\nGancho: ${x.gancho}\nEscena: ${x.escena}\nLlamado: ${x.llamado}`; }
+
 function send(){
   if (!ENDPOINT.startsWith("https://")) return;
-  const body = JSON.stringify({nombre:A.nombre, whatsapp:A.whatsapp, redes:A.redes, negocio:A.negocio, giro:giroTxt(), cliente:A.cliente, pregunta:A.pregunta, diferencia:A.diferencia, origen:"Luz Verde"});
+  const body = JSON.stringify({nombre:A.nombre, whatsapp:A.whatsapp, redes:A.redes, negocio:A.negocio, giro:giroTxt(), cliente:A.cliente, pregunta:A.pregunta, diferencia:A.diferencia, origen:"Luz Verde", ideaViral:fmt(0), ideaValor:fmt(1), ideaVenta:fmt(2)});
   try { fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); } catch(e) {}
 }
 
