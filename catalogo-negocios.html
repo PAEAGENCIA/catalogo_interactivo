@@ -196,15 +196,16 @@ body{font-size:18px}
 .bs b{font-family:var(--fh);font-size:28px}
 .bs p{color:var(--dark-soft)}
 .bs .time{margin-top:auto;font-family:var(--fm);font-size:13px;color:var(--dark-accent)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-@media (max-width:960px){.plans{grid-template-columns:1fr}}
-.pl{border:1.5px solid var(--line);border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:14px;background:var(--card);position:relative;min-width:0;transition:transform .3s,box-shadow .3s}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+.pl{border:1.5px solid var(--line);border-radius:30px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;background:var(--card);position:relative;min-width:0;transition:transform .3s,box-shadow .3s}
 .pl:hover{transform:translateY(-5px);box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
 .pl.rec{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:scale(1.02)}
 .pl.rec:hover{transform:scale(1.02) translateY(-5px)}
 .pl .flag{align-self:flex-start;background:var(--on-accent);color:var(--accent);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
-.pl h3{font-size:32px}
-.pl .pp{font-family:var(--fh);font-size:52px;line-height:1}
+.pl h3{font-size:30px}
+.pl .pp{font-family:var(--fh);font-size:42px;line-height:1}
 .pl .pp small{font-family:var(--fb);font-size:16px;font-weight:500;opacity:.75}
 .pl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:17px}
 .pl li::before{content:"✓  ";font-weight:700}
@@ -280,19 +281,21 @@ body{font-size:18px}
 </div></section>
 
 <section class="sec" id="planes"><div class="wrap">
-<div class="head"><p class="eyebrow">Precios</p><h2 class="h2">Tres planes claros, todos sin contrato largo</h2><p class="lede">Si no sabe cuál elegir, empiece con la prueba. Cuando vea gente llegando, sigue con el mensual.</p></div>
+<div class="head"><p class="eyebrow">Precios</p><h2 class="h2">Cuatro formas de trabajar con nosotros</h2><p class="lede">Si no sabe cuál elegir, empiece con Arranque. Si quiere estar presente sin complicarse, Ritmo: llegas, grabas y te vas.</p></div>
 <div class="plans">
-<div class="pl"><h3>Prueba</h3><div class="pp num">$2,400 <small>una vez</small></div><ul><li>4 videos de su negocio</li><li>Una mañana de grabación</li><li>Sin contrato</li></ul><p class="note">Para que vea cómo trabajamos antes de decidir.</p><a class="btn btn-l" href="#cotizar" data-pick="prueba">Empezar con la prueba</a></div>
-<div class="pl rec"><span class="flag">El que más recomendamos</span><h3>Mensual</h3><div class="pp num">$5,500 <small>al mes</small></div><ul><li>12 videos al mes</li><li>Los subimos por usted</li><li>Cartel para caja incluido</li><li>Mes a mes</li></ul><p class="note">Unos $183 diarios para estar presente todo el mes.</p><a class="btn btn-a" href="#cotizar" data-pick="mensual">Elegir Mensual <span class="arrow">→</span></a></div>
-<div class="pl"><h3>Completo</h3><div class="pp num">$8,000 <small>al mes</small></div><ul><li>20 videos al mes</li><li>Dos mañanas de grabación</li><li>Resumen de cuánta gente llegó</li><li>Mes a mes</li></ul><p class="note">Para el negocio que quiere salir casi todos los días.</p><a class="btn btn-l" href="#cotizar" data-pick="completo">Elegir Completo</a></div>
-</div></div></section>
+<div class="pl"><h3>Arranque</h3><div class="pp num">$2,700 <small>una vez</small></div><ul><li>3 videos con guion</li><li>Una grabación corta en su negocio</li><li>Reunión de estrategia</li></ul><p class="note">Para que vea cómo trabajamos. Si sigue en 30 días, se le abona completo.</p><a class="btn btn-l" href="#cotizar" data-pick="arranque">Empezar con Arranque</a></div>
+<div class="pl rec"><span class="flag">El que más recomendamos</span><h3>Ritmo</h3><div class="pp num">$3,500 <small>al mes</small></div><ul><li>12 videos en 3 meses</li><li>Una sola tarde de grabación</li><li>Publicamos uno por semana</li><li>Reporte cada mes</li></ul><p class="note">Llegas, grabas y te vas. Unos $117 diarios por tres meses de presencia.</p><a class="btn btn-a" href="#cotizar" data-pick="ritmo">Elegir Ritmo <span class="arrow">→</span></a></div>
+<div class="pl"><h3>Presencia</h3><div class="pp num">$11,000 <small>al mes</small></div><ul><li>10 videos al mes</li><li>Los publicamos por usted</li><li>8 historias y 2 carruseles</li><li>Página de contacto</li><li>Análisis mensual</li></ul><p class="note">Para aparecer todo el mes sin tocar el teléfono.</p><a class="btn btn-l" href="#cotizar" data-pick="presencia">Elegir Presencia</a></div>
+<div class="pl"><h3>Dominio</h3><div class="pp num">$17,000 <small>al mes</small></div><ul><li>20 videos al mes</li><li>12 historias y 4 carruseles</li><li>Manejo de anuncios incluido</li><li>Página de contacto</li><li>Reunión mensual de resultados</li></ul><p class="note">Todo su marketing en redes en una sola mano.</p><a class="btn btn-l" href="#cotizar" data-pick="dominio">Elegir Dominio</a></div>
+</div>
+<p class="lede" style="margin:24px auto 0;text-align:center">¿Su negocio recibe muchos prospectos? Pregúntenos por <b>Sistema</b>: videos, página de captación, CRM y seguimiento.</p></div></div></section>
 
 <section class="sec alt"><div class="wrap">
 <div class="head"><p class="eyebrow">Haga la cuenta</p><h2 class="h2">¿Cuántos clientes pagan su plan?</h2></div>
 <div class="calc"><div style="display:flex;flex-direction:column;gap:18px;justify-content:center">
 <label for="tk">¿Cuánto gasta un cliente en promedio?<span class="inp">$<input id="tk" type="number" inputmode="numeric" min="20" step="10" value="150"></span></label>
-<label for="tp">Plan<select id="tp"><option value="5500" selected>Mensual · $5,500</option><option value="8000">Completo · $8,000</option></select></label></div>
-<div class="big"><b id="rn" class="num">37</b><p id="rt">clientes al mes, unos 2 por día.</p></div></div>
+<label for="tp">Plan<select id="tp"><option value="3500" selected>Ritmo · $3,500</option><option value="11000">Presencia · $11,000</option><option value="17000">Dominio · $17,000</option></select></label></div>
+<div class="big"><b id="rn" class="num">24</b><p id="rt">clientes al mes, unos 1 por día.</p></div></div>
 </div></section>
 
 <section class="sec"><div class="wrap sign">
@@ -303,7 +306,7 @@ body{font-size:18px}
 <section class="sec alt"><div class="wrap">
 <div class="head"><p class="eyebrow">Tranquilidad</p><h2 class="h2">Usted no arriesga nada para probar</h2></div>
 <div class="calm">
-<div class="cm"><b>Mes a mes</b><p>Ningún contrato largo. Si un mes no le convence, lo deja de pagar.</p></div>
+<div class="cm"><b>Plazos cortos</b><p>Ritmo dura tres meses. Presencia y Dominio piden tres meses al inicio y después siguen mes a mes.</p></div>
 <div class="cm"><b>Los videos son suyos</b><p>Úselos en WhatsApp, en una pantalla de su local o donde quiera.</p></div>
 <div class="cm"><b>Visita sin costo</b><p>Primero lo conocemos y le decimos qué haríamos. Después usted decide.</p></div>
 </div></div></section>
@@ -316,11 +319,11 @@ body{font-size:18px}
 <section class="sec alt" id="dudas"><div class="wrap g2" style="align-items:start">
 <div><p class="eyebrow">Dudas</p><h2 class="h2">Lo que más nos preguntan</h2></div>
 <div>
-<details><summary>¿Me amarran con un contrato?</summary><p>No. Los planes son mes a mes. Si un mes no le convence, lo deja de pagar y listo.</p></details>
+<details><summary>¿Me amarran con un contrato?</summary><p>No a largo plazo. Ritmo dura tres meses. Presencia y Dominio tienen un plazo inicial de tres meses y después siguen mes a mes. Y si un video no sale en su fecha, el siguiente va sin costo.</p></details>
 <details><summary>¿Tengo que salir yo en los videos?</summary><p>No es obligatorio. Puede salir usted, alguien de su equipo o solo sus productos y su local. Si sale, le decimos qué decir frase por frase.</p></details>
 <details><summary>¿Qué es TikTok o un Reel?</summary><p>Son videos cortos que la gente ve en el celular. Reels es como se llaman en Facebook e Instagram, y TikTok es otra red. Un mismo video sirve para todas.</p></details>
-<details><summary>¿Y si no veo resultados?</summary><p>Para eso existe la prueba de 4 videos y el cartel en caja. Usted ve con sus propios ojos cuánta gente llega antes de seguir.</p></details>
-<details><summary>¿Cómo pago?</summary><p>Transferencia, tarjeta o efectivo. En efectivo le damos 5% de descuento, y también puede pagar en dos partes.</p></details>
+<details><summary>¿Y si no veo resultados?</summary><p>Para eso existe Arranque: 3 videos y el cartel en caja. Usted ve con sus propios ojos cuánta gente llega antes de seguir, y si continúa, lo que pagó se le abona.</p></details>
+<details><summary>¿Cómo pago?</summary><p>Transferencia o efectivo. En efectivo le damos 5% de descuento. Con el 50% apartamos su fecha de grabación.</p></details>
 </div></div></section>
 
 <section class="sec dark close" id="visita"><div class="wrap g2" style="align-items:end">
@@ -370,10 +373,10 @@ function copyNum(btn){const n='2225804439';const ok=()=>{btn.textContent='Copiad
 function photo(){if(typeof FOTO!=='undefined'&&FOTO){document.querySelectorAll('.ph').forEach(p=>p.innerHTML='<img src="'+FOTO+'" alt="Raúl Sanzz">')}}
 
 
-Quote({defaultPk:'mensual',
-packages:[{id:'prueba',name:'Prueba · 4 videos',price:2400,once:true,desc:'Sin contrato'},{id:'mensual',name:'Mensual · 12 videos',price:5500,desc:'Subimos por usted'},{id:'completo',name:'Completo · 20 videos',price:8000,desc:'Dos grabaciones y resumen mensual'}],
-pays:[{id:'tr',label:'Transferencia o tarjeta',adj:0,desc:'Un solo pago'},{id:'ef',label:'Efectivo',adj:-.05,desc:'5% menos'},{id:'dos',label:'En dos partes',adj:.02,desc:'Mitad al empezar y mitad el día de grabación'}],
-extras:[{id:'his',name:'12 historias al mes',desc:'Promociones del día y avisos',price:1500},{id:'fue',name:'Grabación fuera de Puebla',desc:'Por visita',price:300,once:true}],
+Quote({defaultPk:'ritmo',
+packages:[{id:'arranque',name:'Arranque · 3 videos',price:2700,once:true,desc:'Se abona si sigue en 30 días'},{id:'ritmo',name:'Ritmo · 12 videos en 3 meses',price:3500,desc:'Una tarde de grabación · 3 meses'},{id:'presencia',name:'Presencia · 10 videos al mes',price:11000,desc:'Publicación, historias y carruseles'},{id:'dominio',name:'Dominio · 20 videos al mes',price:17000,desc:'Todo lo anterior más anuncios'}],
+pays:[{id:'tr',label:'Transferencia',adj:0,desc:'50% aparta su fecha de grabación'},{id:'ef',label:'Efectivo',adj:-.05,desc:'5% menos'}],
+extras:[{id:'alc',name:'Alcance',desc:'Manejo de anuncios en Meta (la inversión la paga usted)',price:3500},{id:'cha',name:'El Chalán',desc:'Asistente que contesta su WhatsApp',price:3000},{id:'fue',name:'Grabación fuera de Puebla',desc:'Por visita',price:300,once:true}],
 monthLabel:'Al mes',
 waIntro:'Hola, vi el catálogo de P.A.E. para negocios y quiero esto:'});
 function calc(){const t=Math.max(1,+document.getElementById('tk').value||1),p=+document.getElementById('tp').value,n=Math.ceil(p/t),d=Math.max(1,Math.round(n/26));document.getElementById('rn').textContent=n.toLocaleString('es-MX');document.getElementById('rt').textContent=(n===1?'cliente':'clientes')+' al mes, unos '+d+' por día.'}
