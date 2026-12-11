@@ -212,6 +212,10 @@ body{font-size:18px}
 .pl .note{font-size:15px;opacity:.8}
 .pl .btn{margin-top:auto}
 .pl.rec .btn{background:var(--on-accent);color:var(--accent);box-shadow:none}
+.solo{margin-top:22px;border:1.5px solid var(--line);border-radius:30px;padding:26px 28px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.solo h3{font-size:26px;margin:6px 0 8px}.solo p{margin:0;font-size:16px;opacity:.85;max-width:640px}
+.solo-r{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.solo .pp{font-family:var(--fh);font-size:40px;line-height:1}.solo .pp small{font-family:var(--fb);font-size:15px;font-weight:500;opacity:.75}
+@media (max-width:760px){.solo{grid-template-columns:1fr}}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media (max-width:760px){.calc{grid-template-columns:1fr}}
 .calc label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:19px}
@@ -288,6 +292,7 @@ body{font-size:18px}
 <div class="pl"><h3>Presencia</h3><div class="pp num">$11,000 <small>al mes</small></div><ul><li>10 videos al mes</li><li>Los publicamos por usted</li><li>8 historias y 2 carruseles</li><li>Página de contacto</li><li>Análisis mensual</li></ul><p class="note">Para aparecer todo el mes sin tocar el teléfono.</p><a class="btn btn-l" href="#cotizar" data-pick="presencia">Elegir Presencia</a></div>
 <div class="pl"><h3>Dominio</h3><div class="pp num">$17,000 <small>al mes</small></div><ul><li>20 videos al mes</li><li>12 historias y 4 carruseles</li><li>Manejo de anuncios incluido</li><li>Página de contacto</li><li>Reunión mensual de resultados</li></ul><p class="note">Todo su marketing en redes en una sola mano.</p><a class="btn btn-l" href="#cotizar" data-pick="dominio">Elegir Dominio</a></div>
 </div>
+<div class="solo"><div><span class="eyebrow" style="margin:0">También por separado</span><h3>Alcance · manejo de anuncios</h3><p>¿Ya tiene sus videos y solo necesita que más gente de su zona los vea? Armamos sus campañas en Facebook e Instagram, las cuidamos cada semana y le decimos cuántas conversaciones abrió cada anuncio. La inversión en anuncios la paga usted directo a Meta.</p></div><div class="solo-r"><div class="pp num">$3,500 <small>al mes</small></div><a class="btn btn-l" href="#cotizar" data-pick="alcance">Contratar Alcance</a></div></div>
 <p class="lede" style="margin:24px auto 0;text-align:center">¿Su negocio recibe muchos prospectos? Pregúntenos por <b>Sistema</b>: videos, página de captación, CRM y seguimiento.</p></div></div></section>
 
 <section class="sec alt"><div class="wrap">
@@ -343,7 +348,7 @@ function Quote(C){
  function toggles(){const el=$('qEx');el.innerHTML=C.extras.map(x=>`<div class="tg"><div><b>${x.name}</b>${x.desc?`<small>${x.desc}</small>`:''}</div><span class="pr num">${fmt(x.price)}${x.once?' una vez':' al mes'}</span><button type="button" class="sw" role="switch" aria-label="${x.name}" aria-checked="${!!S.ex[x.id]}" data-id="${x.id}"></button></div>`).join('');
   el.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{S.ex[b.dataset.id]=!S.ex[b.dataset.id];b.setAttribute('aria-checked',!!S.ex[b.dataset.id]);render()})}
  function calc(){const pk=C.packages.find(p=>p.id===S.pk);let mon=pk.once?0:pk.price,once=pk.once?pk.price:0,lines=[[pk.name,pk.price,pk.once]];
-  C.extras.forEach(x=>{if(S.ex[x.id]){if(x.once)once+=x.price;else mon+=x.price;lines.push([x.name,x.price,x.once])}});
+  C.extras.forEach(x=>{if(S.ex[x.id]&&!(x.id==='alc'&&(pk.id==='alcance'||pk.id==='dominio'))){if(x.once)once+=x.price;else mon+=x.price;lines.push([x.name,x.price,x.once])}});
   let disc=0,term=C.terms&&!pk.once?C.terms.find(t=>t.id===S.term):null;if(term&&term.d)disc=mon*term.d;
   let m2=mon-disc;let pay=C.pays?C.pays.find(p=>p.id===S.pay):null;let adj=pay?pay.adj:0;
   return {pk,mon,once,disc,term,m2:m2*(1+adj),once2:once*(1+adj),adj,pay,lines}}
@@ -374,7 +379,7 @@ function photo(){if(typeof FOTO!=='undefined'&&FOTO){document.querySelectorAll('
 
 
 Quote({defaultPk:'ritmo',
-packages:[{id:'arranque',name:'Arranque · 3 videos',price:2700,once:true,desc:'Se abona si sigue en 30 días'},{id:'ritmo',name:'Ritmo · 12 videos en 3 meses',price:3500,desc:'Una tarde de grabación · 3 meses'},{id:'presencia',name:'Presencia · 10 videos al mes',price:11000,desc:'Publicación, historias y carruseles'},{id:'dominio',name:'Dominio · 20 videos al mes',price:17000,desc:'Todo lo anterior más anuncios'}],
+packages:[{id:'arranque',name:'Arranque · 3 videos',price:2700,once:true,desc:'Se abona si sigue en 30 días'},{id:'ritmo',name:'Ritmo · 12 videos en 3 meses',price:3500,desc:'Una tarde de grabación · 3 meses'},{id:'presencia',name:'Presencia · 10 videos al mes',price:11000,desc:'Publicación, historias y carruseles'},{id:'dominio',name:'Dominio · 20 videos al mes',price:17000,desc:'Todo lo anterior más anuncios'},{id:'alcance',name:'Alcance · solo anuncios',price:3500,desc:'Manejo de anuncios en Meta, sin videos'}],
 pays:[{id:'tr',label:'Transferencia',adj:0,desc:'50% aparta su fecha de grabación'},{id:'ef',label:'Efectivo',adj:-.05,desc:'5% menos'}],
 extras:[{id:'alc',name:'Alcance',desc:'Manejo de anuncios en Meta (la inversión la paga usted)',price:3500},{id:'cha',name:'El Chalán',desc:'Asistente que contesta su WhatsApp',price:3000},{id:'fue',name:'Grabación fuera de Puebla',desc:'Por visita',price:300,once:true}],
 monthLabel:'Al mes',
